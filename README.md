@@ -7,7 +7,7 @@ Application web conteneurisée déployée sur Kubernetes, avec pipeline CI/CD, a
 * Kubernetes (Minikube) - orchestration des conteneurs
 * Docker - conteneurisation de l'application
 * Helm - packaging et déploiement déclaratif
-* GitHub Actions - CI/CD automatisé (build, push, déploiement)
+* GitHub Actions - CI/CD automatisé (build, validation Helm, push)
 * Ingress NGINX - routage HTTP
 * HPA (Horizontal Pod Autoscaler) - scaling automatique selon la charge CPU
 * Prometheus + Grafana - monitoring et visualisation des métriques
@@ -27,7 +27,7 @@ Ce projet Kubernetes & Observabilité constitue ainsi une étape supplémentaire
 
 ## Fonctionnalités démontrées
 
-* Build d'image Docker et déploiement sur un registre local (interne à Minikube)
+* Build d'image Docker et utilisation de l’image locale dans Minikube
 * Déploiement déclaratif via Helm Chart réutilisable (`values.yaml` paramétrable)
 * Exposition HTTP via Ingress NGINX
 * Autoscaling horizontal validé : montée de 2 à N pods sous charge CPU réelle, testée avec un pod de charge dédié
@@ -168,7 +168,7 @@ helm install loki grafana/loki -n monitoring -f loki-values.yaml
 
 ## Ce que ce projet démontre
 
-Ce projet couvre l'ensemble du cycle de vie d'une application cloud-native : de la conteneurisation à l'observabilité en production, en passant par l'automatisation complète du déploiement.
+Ce projet couvre l'ensemble du cycle de vie d'une application cloud-native : de la conteneurisation à l’observabilité sur Minikube, avec une intégration continue automatisée.
 
 ## Licence
 
